@@ -6,7 +6,7 @@
 class semestre {
     public:
     private:
-        vector<bcc> d_bcc;
+        vector<bcc> d_tableauBcc;
 };
 
 #endif
