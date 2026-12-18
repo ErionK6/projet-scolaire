@@ -1,7 +1,7 @@
 #include "ueSimple.h"
 
 
-UeSimple::UeSimple(int code, const std::string& intitule,
+UeSimple::UeSimple(string code, const std::string& intitule,
                    int creditsECTS, double coefficient,
                    const Heures& heures)
     : Ue{code, intitule, creditsECTS, coefficient},

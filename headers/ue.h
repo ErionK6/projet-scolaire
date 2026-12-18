@@ -10,7 +10,7 @@ class Ue {
 
     virtual             ~Ue()          = default;
 
-    int                 code()         const;
+    string              code()         const;
     int                 creditsECTS()  const;
     double              coefficient()  const;
     const std::string&  intitule()     const;
@@ -25,7 +25,7 @@ class Ue {
 
     private:
 
-    int         d_codeUe;
+    string        d_codeUe;
     int         d_creditsECTSUe;
     double      d_coefficientUe;
     std::string d_intituleUe;
