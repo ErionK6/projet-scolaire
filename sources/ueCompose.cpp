@@ -5,16 +5,32 @@ UeCompose::UeCompose(int code, const std::string &intitule, int creditECTs, doub
 
 double UeCompose::heuresCm() const{
     double heuresCmTotal = 0;
-    for (auto ecue : d_ecues){
+    for (const auto &ecue : d_ecues){
         heuresCmTotal += ecue.heuresCm();
     }
     return heuresCmTotal;
 }
 
-double UeCompose::heures() const{
-    double heuresCmTotal = 0;
-    for (auto ecue : d_ecues){
-        heuresCmTotal += ecue.heuresCm();
+double UeCompose::heuresTd() const{
+    double heuresTdTotal = 0;
+    for (const auto &ecue : d_ecues){
+        heuresTdTotal += ecue.heuresTd();
     }
-    return heuresCmTotal;
+    return heuresTdTotal;
+}
+
+double UeCompose::heuresCi() const{
+    double heuresCiTotal = 0;
+    for (const auto &ecue : d_ecues){
+        heuresCiTotal += ecue.heuresCi();
+    }
+    return heuresCiTotal;
+}
+
+double UeCompose::heuresTp() const{
+    double heuresTpTotal = 0;
+    for (const auto &ecue : d_ecues){
+        heuresTpTotal += ecue.heuresTp();
+    }
+    return heuresTpTotal;
 }
