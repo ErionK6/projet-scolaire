@@ -11,9 +11,12 @@ class Bcc {
         std::string intitule() const;
         int coefficient() const;
         void ajouteUe(std::unique_ptr<Ue> ue);
-        
+        int nombreUE() const;
+        const Ue& ue(int i) const;
+        bool retireUe(const std::string& code);
+
     private:
-        std::vector<std::unique_ptr<ue>> d_ue;
+        std::vector<std::unique_ptr<Ue>> d_ue;
         std::string d_intitule;
         int d_coefficient;
 };

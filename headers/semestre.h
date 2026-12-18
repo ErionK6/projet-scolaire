@@ -1,10 +1,11 @@
 #ifndef SEMESTRE_H
 #define SEMESTRE_H
 
-#include<iostream>
+#include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
-#include "ue.h"
+#include "bcc.h"
 #include "heures.h"
 
 
@@ -12,20 +13,27 @@ class Semestre {
     public:
     explicit Semestre(int numeroSemestre);// j'ai mis explicite pour empecher la conversion automatique d'un int en semestre;
     int  numeroSemestre() const;
-    int nombreUE()const;
-    const Ue& ue(int i)const;
-    bool contienUE(std::string code) const;
-    Heures totalHeurs()const;
+
+    int nombreBcc() const;
+    const Bcc& bcc(int i) const;
+    bool contientBcc(const std::string& intitule) const;
+    void ajouteBcc(Bcc bcc);
+    bool retireBcc(const std::string& intitule);
+
+    int nombreUE() const;
+    bool contientUE(const std::string& code) const;
+    bool ajouteUE(const std::string& intituleBcc, std::unique_ptr<Ue> ue);
+    bool retireUE(const std::string& code);
+
+    Heures totalHeures() const;
     int totalECTS() const;
-    void ajouteUE(std::unique_ptr<Ue> ue);
-    bool retireUE(std::string code);
-    void sauver(std::ostream& ost)const;
-    static Semestre lire(std::iostream& ist);
 
 
     private:
+    int indiceBcc(const std::string& intitule) const;
+
     int d_numeroSemestre;
-    std::vector<std::unique_ptr<Ue>> d_ues;
+    std::vector<Bcc> d_bccs;
 };
 
 #endif
