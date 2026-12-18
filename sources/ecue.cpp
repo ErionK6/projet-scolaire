@@ -7,18 +7,6 @@ std::string Ecue::intitule() const {
     return d_intitule;
 }
 
-double Ecue::heuresCm() const {
-    return d_heures.cm;
-}
-
-double Ecue::heuresTd() const {
-    return d_heures.td;
-}
-
-double Ecue::heuresCi() const {
-    return d_heures.ci;
-}
-
-double Ecue::heuresTp() const {
-    return d_heures.tp;
+Heures Ecue::heures() const{
+    return d_heures;
 }

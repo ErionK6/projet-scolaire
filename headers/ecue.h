@@ -9,10 +9,7 @@ class Ecue {
     public:
         Ecue(const std::string &intitule, const Heures &heures, const double coefficient);
         std::string intitule() const;
-        double heuresCm() const;
-        double heuresTd() const;
-        double heuresCi() const;
-        double heuresTp() const;
+        Heures heures() const;
         double cofficient() const;
     private:
         std::string d_intitule;
