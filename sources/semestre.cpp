@@ -1,19 +1,19 @@
 #include "semestre.h"
 
-semstre:: semestre(int numeroSemestre): d_numeroSemestre{numeroSemestre}{}
-int semestre::numeroSemestre()const
+Semestre::Semestre(int numeroSemestre): d_numeroSemestre{numeroSemestre}{}
+int Semestre::numeroSemestre()const
 {
     return d_numeroSemestre;
 }
-int semestre::nombreUE()const
+int Semestre::nombreUE()const
 {
     return d_ues.size();
 }
-const ue& semestre:: ue(int i)const
+const Ue& Semestre::ue(int i)const
 {
     return *d_ues[i];
 }
-bool semestre::contienUE(std::string code) const
+bool Semestre::contienUE(std::string code) const
 {
     for(const auto& ue : d_ues)
     {
@@ -23,16 +23,16 @@ bool semestre::contienUE(std::string code) const
     else
         return false;
 }
-int semestre:: totalHeurs()const
+int Semestre::totalHeurs()const
 {
-    heurs total;
+    Heures total;
     for(const auto& ue : d_ues )
     {
-        total += ue->heurs();
+        total += ue->d_heures();
     }
     return total;
 }
-int semestre::totalECTS()const
+int Semestre::totalECTS()const
 {
     int ECTS = 0;
     for(const auto& ue : d_ues)
@@ -41,7 +41,7 @@ int semestre::totalECTS()const
     }
     return ECTS;
 }
-void semestre:: ajouteUE(std::unique_ptr<ue> ue)
+void Semestre::ajouteUE(std::unique_ptr<ue> ue)
 {
     if(!ue)
     {

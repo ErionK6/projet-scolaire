@@ -1,7 +1,7 @@
 #ifndef ue_h
 #define ue_h
 
-class ue {
+class Ue {
     public:
     private:
 };

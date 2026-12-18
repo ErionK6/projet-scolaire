@@ -1,9 +1,23 @@
-#ifndef ecue_h
-#define ecue_h
+#ifndef ECUE_H
+#define ECUE_H
 
-class ecue {
+#include<iostream>
+#include <string>
+#include "heures.h"
+
+class Ecue {
     public:
+        std::string intitule() const;
+        double heuresCm() const;
+        double heuresTD() const;
+        double heuresCI() const;
+        double heuresTP() const;
+        double cofficient() const;
     private:
+        std::string d_intitule;
+        Heures d_heures;
+        double coefficient;
+
 };
 
 #endif

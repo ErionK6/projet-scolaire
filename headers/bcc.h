@@ -1,7 +1,7 @@
-#ifndef bcc_h
-#define bcc_h
+#ifndef BCC_H
+#define BCC_H
 
-class bcc {
+class Bcc {
     public:
     private:
 };

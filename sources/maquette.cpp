@@ -1,6 +1,6 @@
 #include "maquette.h"
 
-maquette::maquette(const std::string& nomFormation, int numeroPremierSemestre)
+Maquette::Maquette(const std::string& nomFormation, int numeroPremierSemestre)
     : d_nomFormation(nomFormation) {
     for (int i = 0; i < nomFormation.size(); i++) {
         if (nomFormation[i] == '\n') {
@@ -13,15 +13,15 @@ maquette::maquette(const std::string& nomFormation, int numeroPremierSemestre)
     }
 }
 
-const std::string& maquette::nomFormation() const {
+const std::string& Maquette::nomFormation() const {
     return d_nomFormation;
 }
 
-const std::vector<Semestre>& maquette::semestres() const {
+const std::vector<Semestre>& Maquette::semestres() const {
     return d_semestre;
 }
 
-int maquette::indice(int numero) const {
+int Maquette::indice(int numero) const {
     for (int i = 0; i < d_semestre.size(); i++) {
         if (d_semestre[i].numeroSemestre() == numero) {
             return static_cast<int>(i);
@@ -31,7 +31,7 @@ int maquette::indice(int numero) const {
     return -1; 
 }
 
-const Semestre& maquette::semestre(int numero) const {
+const Semestre& Maquette::semestre(int numero) const {
     static const Semestre vide(0); 
     int i = indice(numero);
     if (i == -1) {
@@ -40,7 +40,7 @@ const Semestre& maquette::semestre(int numero) const {
     return d_semestre[i];
 }
 
-bool maquette::contientUE(const std::string& code) const {
+bool Maquette::contientUE(const std::string& code) const {
     for (int i = 0; i < d_semestre.size(); i++) {
         if (d_semestre[i].contientUE(code)) {
             return true;
@@ -49,7 +49,7 @@ bool maquette::contientUE(const std::string& code) const {
     return false;
 }
 
-void maquette::ajouterUE(int numeroSemestre, std::unique_ptr<UE> ue) {
+void Maquette::ajouterUE(int numeroSemestre, std::unique_ptr<Ue> ue) {
     if (ue == nullptr) {
         std::cout << "UE invalide" << std::endl;
         return;
@@ -65,7 +65,7 @@ void maquette::ajouterUE(int numeroSemestre, std::unique_ptr<UE> ue) {
     d_semestre[i].ajouterUE(std::move(ue));
 }
 
-bool maquette::enleverUE(const std::string& code) {
+bool Maquette::enleverUE(const std::string& code) {
     for (int i = 0; i < d_semestre.size(); i++) {
         if (d_semestre[i].enleverUE(code)) {
             return true;
