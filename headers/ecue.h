@@ -6,15 +6,18 @@
 #include "heures.h"
 
 class Ecue {
+
     public:
-        Ecue(const std::string &intitule, const Heures &heures, const double coefficient);
-        std::string intitule() const;
-        Heures heures() const;
-        double cofficient() const;
+        Ecue(const std::string &intitule, const Heures &heures, double coefficient);
+
+        std::string  intitule()   const;
+        Heures       heures()     const;
+        double       cofficient() const;
+
     private:
         std::string d_intitule;
-        Heures d_heures;
-        double d_coefficient;
+        Heures      d_heures;
+        double      d_coefficient;
 
 };
 

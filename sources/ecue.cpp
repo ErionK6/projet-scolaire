@@ -7,6 +7,6 @@ std::string Ecue::intitule() const {
     return d_intitule;
 }
 
-Heures Ecue::heures() const{
+Heures Ecue::heures() const {
     return d_heures;
 }

@@ -1,7 +1,7 @@
 #include "ue.h"
 
 
-Ue::Ue(string code, const std::string& intitule,
+Ue::Ue(const std::string &code, const std::string& intitule,
        int creditsECTS, double coefficient)
     : d_codeUe{code},
       d_creditsECTSUe{creditsECTS},
@@ -9,7 +9,7 @@ Ue::Ue(string code, const std::string& intitule,
       d_intituleUe{intitule}
 {}
 
-string Ue::code() const
+std::string Ue::code() const
 {
     return d_codeUe;
 }

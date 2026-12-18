@@ -8,11 +8,14 @@
 #include "heures.h"
 
 class UeCompose : public Ue {
+    
     public:
-        UeCompose(const std::string &code, const std::string &intitule, int creditECTs, double coefficient, const std::vector<Ecue>& ecues);
-        Heures heuresTotal() const override;
+        UeCompose(const std::string &code, const std::string &intitule, int creditECTs, double coefficient,
+                  const std::vector<Ecue>& ecues);
+        Heures heures() const override;
+
     private:
-    std::vector<Ecue> d_ecues;
+        std::vector<Ecue> d_ecues;
 };
 
 #endif
