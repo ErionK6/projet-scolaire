@@ -21,8 +21,8 @@ int UeChoix::NumeroUeChoix() const
 Heures UeChoix::heures() const
 {
     Heures max;
-    for(int i = 0; i < d_UeContenue.size(); i++)
-        max = Heures::heureMax(max, d_UeContenue[i]->heures());
+    for(const auto &ue : d_UeContenue )
+        max = Heures::heureMax(max, ue->heures());
     return max;
 }
 

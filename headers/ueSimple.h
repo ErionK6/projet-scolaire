@@ -9,7 +9,7 @@ class UeSimple : public Ue {
 
     public:
 
-    UeSimple(std::string code, const std::string& intitule,
+    UeSimple(const std::string &code, const std::string& intitule,
              int creditsECTS, double coefficient,
              const Heures& heures);
 

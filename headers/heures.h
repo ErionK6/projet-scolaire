@@ -1,6 +1,8 @@
 #ifndef HEURES_H
 #define HEURES_H
 
+#include <algorithm>
+
 struct Heures {
     double ci = 0; // cours intégrés
     double cm = 0; // cours magistraux
@@ -15,12 +17,12 @@ struct Heures {
     }
 
     static Heures heureMax(const Heures& heure1, const Heures& heure2){
-        Heures HeureMax;
-        heure1.ci > heure2.ci ? HeureMax.ci = heure1.ci : HeureMax.ci = heure2.ci;
-        heure1.cm > heure2.ci ? HeureMax.cm = heure1.ci : HeureMax.cm = heure2.cm;
-        heure1.td > heure2.td ? HeureMax.td = heure1.td : HeureMax.td = heure2.td;
-        heure1.tp > heure2.tp ? HeureMax.tp = heure1.tp : HeureMax.tp = heure2.tp;
-        return HeureMax;
+        Heures maximum;
+        maximum.ci = std::max(heure1.ci, heure2.ci);
+        maximum.cm = std::max(heure1.cm, heure2.cm);
+        maximum.td = std::max(heure1.td, heure2.td);
+        maximum.tp = std::max(heure1.tp, heure2.tp);
+        return maximum;
     }
 };
 
