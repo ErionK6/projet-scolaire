@@ -1,43 +1,44 @@
 #include "UEChoix.h"
+#include "heures.h"
 
-UEChoix::UEChoix(const std::string &code, const std::string &intitule, int Nb_ECTS, double coef,
-                 const std::vector<ECUE> &Matieres, std::vector<std::unique_ptr<UE>> UEContenue, int NumeroUEChoix): 
-    UE(code, intitule, Nb_ECTS, coef, Matieres), d_UEContenue{std::move(UEContenue)}, d_NumeroUEChoix{NumeroUEChoix}
+UeChoix::UeChoix(const std::string &code, const std::string &intitule, int Nb_ECTS, double coef,
+                 std::vector<std::unique_ptr<Ue>> UeContenue, int NumeroUeChoix): 
+    Ue(code, intitule, Nb_ECTS, coef), d_UeContenue{std::move(UeContenue)}, d_NumeroUeChoix{NumeroUeChoix}
 {
     VerifNumero();
 }
 
-const UE& UEChoix::UEChoisi() const
+const Ue& UeChoix::UeChoisi() const
 {
-    return *d_UEContenue[d_NumeroUEChoix];
+    return *d_UeContenue[d_NumeroUeChoix];
 }
 
-int UEChoix::NumeroUEChoix() const
+int UeChoix::NumeroUeChoix() const
 {
-    return d_NumeroUEChoix;
+    return d_NumeroUeChoix;
 }
 
-int UEChoix::NbHeuresUE() const
+Heures UeChoix::heures() const
 {
-    int max = 0;
-    for(const auto &UE : d_UEContenue)
-        max = (max > UE->NbHeuresUE() ? max : UE->NbHeuresUE());
+    Heures max;
+    for(int i = 0; i < d_UeContenue.size(); i++)
+        max = Heures::heureMax(max, d_UeContenue[i]->heures());
     return max;
 }
 
-const std::vector<std::unique_ptr<UE>>& UEChoix::TabUE() const
+const std::vector<std::unique_ptr<Ue>>& UeChoix::TabUe() const
 {
-    return d_UEContenue;
+    return d_UeContenue;
 }
 
-void UEChoix::VerifNumero()
+void UeChoix::VerifNumero()
 {
-    if(d_UEContenue.empty())
+    if(d_UeContenue.empty())
         return;
 
-    if(d_NumeroUEChoix >= d_UEContenue.size())
-        d_NumeroUEChoix = d_UEContenue.size()-1;
+    if(d_NumeroUeChoix >= d_UeContenue.size())
+        d_NumeroUeChoix = d_UeContenue.size()-1;
 
-    if(d_NumeroUEChoix < 0)
-        d_NumeroUEChoix = 0;
+    if(d_NumeroUeChoix < 0)
+        d_NumeroUeChoix = 0;
 }

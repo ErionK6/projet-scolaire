@@ -5,27 +5,25 @@
 #include <vector>
 #include <memory>
 #include <string>
-
 #include "ue.h"
 
-class UEChoix : public UE
+class UeChoix : public Ue
 {
 public:
-    UEChoix(const std::string &code, const std::string &intitule,
+    UeChoix(const std::string &code, const std::string &intitule,
             int Nb_ECTS, double coef,
-            const std::vector<ECUE> &Matieres,
-            std::vector<std::unique_ptr<UE>> UEContenue,
-            int NumeroUEChoix);
+            std::vector<std::unique_ptr<Ue>> UeContenue,
+            int NumeroUeChoix);
 
-    const UE& UEChoisi() const;
-    int NumeroUEChoix() const;
-    int NbHeuresUE() const override;
+    const Ue& UeChoisi() const;
+    int NumeroUeChoix() const;
+    Heures heures() const override;
 
-    const std::vector<std::unique_ptr<UE>>& TabUE() const;
+    const std::vector<std::unique_ptr<Ue>>& TabUe() const;
 
 private:
-    std::vector<std::unique_ptr<UE>> d_UEContenue;
-    int d_NumeroUEChoix;
+    std::vector<std::unique_ptr<Ue>> d_UeContenue;
+    int d_NumeroUeChoix;
 
     void VerifNumero();
 };
