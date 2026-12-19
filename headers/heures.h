@@ -8,12 +8,17 @@ struct Heures {
     double cm = 0; // cours magistraux
     double td = 0; // travaux dirigés
     double tp = 0; 
+
     Heures& operator+=(const Heures& autre) {
         ci += autre.ci;
         cm += autre.cm;
         td += autre.td;
         tp += autre.tp;
         return *this;
+    }
+
+    bool operator==(const Heures& autre) const{
+        return ci == autre.ci && cm == autre.cm && tp == autre.tp && td == autre.td;
     }
 
     static Heures heureMax(const Heures& heure1, const Heures& heure2){

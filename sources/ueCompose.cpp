@@ -2,7 +2,9 @@
 #include "ueCompose.h"
 
 UeCompose::UeCompose(const std::string &code, const std::string &intitule, int creditsECTs, double coefficient, const std::vector<Ecue>& ecues)
-    : Ue{code, intitule, creditsECTs, coefficient}, d_ecues{ecues} {}
+    : Ue{code, intitule, creditsECTs, coefficient}, d_ecues{ecues} {
+      if(ecues.empty()) throw std::invalid_argument{"une UE composée ne peut pas être vide"};
+    }
 
 Heures UeCompose::heures() const{
     Heures heureTotal{};
