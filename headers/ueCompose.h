@@ -13,6 +13,8 @@ class UeCompose : public Ue {
         UeCompose(const std::string &code, const std::string &intitule, int creditsECTs, double coefficient,
                   const std::vector<Ecue>& ecues);
         Heures heures() const override;
+        int nombreEcue() const;
+        const Ecue& ecue(int i) const;
 
     private:
         std::vector<Ecue> d_ecues;
