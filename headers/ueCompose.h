@@ -10,7 +10,7 @@
 class UeCompose : public Ue {
     
     public:
-        UeCompose(const std::string &code, const std::string &intitule, int creditECTs, double coefficient,
+        UeCompose(const std::string &code, const std::string &intitule, int creditsECTs, double coefficient,
                   const std::vector<Ecue>& ecues);
         Heures heures() const override;
 

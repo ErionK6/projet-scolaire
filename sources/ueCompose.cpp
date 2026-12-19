@@ -1,7 +1,7 @@
 #include "ueCompose.h"
 
-UeCompose::UeCompose(const std::string &code, const std::string &intitule, int creditECTs, double coefficient, const std::vector<Ecue>& ecues)
-    : Ue{code, intitule, creditECTs, coefficient}, d_ecues{ecues} {}
+UeCompose::UeCompose(const std::string &code, const std::string &intitule, int creditsECTs, double coefficient, const std::vector<Ecue>& ecues)
+    : Ue{code, intitule, creditsECTs, coefficient}, d_ecues{ecues} {}
 
 Heures UeCompose::heures() const{
     Heures heureTotal{};

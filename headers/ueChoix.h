@@ -1,7 +1,6 @@
 #ifndef UECHOIX_H
 #define UECHOIX_H
 
-#include <iostream>
 #include <vector>
 #include <memory>
 #include <string>
@@ -11,21 +10,21 @@ class UeChoix : public Ue
 {
 public:
     UeChoix(const std::string &code, const std::string &intitule,
-            int Nb_ECTS, double coef,
-            std::vector<std::unique_ptr<Ue>> UeContenue,
-            int NumeroUeChoix);
+            int creditsECTS, double coefficient,
+            std::vector<std::unique_ptr<Ue>> ues,
+            int numeroUeChoix);
 
-    const Ue& UeChoisi() const;
-    int NumeroUeChoix() const;
+    const Ue& ueChoisi() const;
+    int numeroUeChoix() const;
     Heures heures() const override;
 
-    const std::vector<std::unique_ptr<Ue>>& TabUe() const;
+    const std::vector<std::unique_ptr<Ue>>& ues() const;
 
 private:
-    std::vector<std::unique_ptr<Ue>> d_UeContenue;
-    int d_NumeroUeChoix;
+    std::vector<std::unique_ptr<Ue>> d_ues;
+    int d_numeroUeChoix;
 
-    void VerifNumero();
+    void verifNumero();
 };
 
 #endif // UECHOIX_H

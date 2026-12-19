@@ -1,44 +1,44 @@
-#include "UEChoix.h"
+#include "ueChoix.h"
 #include "heures.h"
 
-UeChoix::UeChoix(const std::string &code, const std::string &intitule, int Nb_ECTS, double coef,
-                 std::vector<std::unique_ptr<Ue>> UeContenue, int NumeroUeChoix): 
-    Ue(code, intitule, Nb_ECTS, coef), d_UeContenue{std::move(UeContenue)}, d_NumeroUeChoix{NumeroUeChoix}
+UeChoix::UeChoix(const std::string &code, const std::string &intitule, int creditsECTS, double coefficient,
+                 std::vector<std::unique_ptr<Ue>> ues, int numeroUeChoix): 
+    Ue(code, intitule, creditsECTS, coefficient), d_ues{std::move(ues)}, d_numeroUeChoix{numeroUeChoix}
 {
-    VerifNumero();
+    verifNumero();
 }
 
-const Ue& UeChoix::UeChoisi() const
+const Ue& UeChoix::ueChoisi() const
 {
-    return *d_UeContenue[d_NumeroUeChoix];
+    return *d_ues[d_numeroUeChoix];
 }
 
-int UeChoix::NumeroUeChoix() const
+int UeChoix::numeroUeChoix() const
 {
-    return d_NumeroUeChoix;
+    return d_numeroUeChoix;
 }
 
 Heures UeChoix::heures() const
 {
     Heures max;
-    for(const auto &ue : d_UeContenue )
+    for(const auto &ue : d_ues )
         max = Heures::heureMax(max, ue->heures());
     return max;
 }
 
-const std::vector<std::unique_ptr<Ue>>& UeChoix::TabUe() const
+const std::vector<std::unique_ptr<Ue>>& UeChoix::ues() const
 {
-    return d_UeContenue;
+    return d_ues;
 }
 
-void UeChoix::VerifNumero()
+void UeChoix::verifNumero()
 {
-    if(d_UeContenue.empty())
+    if(d_ues.empty())
         return;
 
-    if(d_NumeroUeChoix >= d_UeContenue.size())
-        d_NumeroUeChoix = d_UeContenue.size()-1;
+    if(d_numeroUeChoix >= d_ues.size())
+        d_numeroUeChoix = d_ues.size()-1;
 
-    if(d_NumeroUeChoix < 0)
-        d_NumeroUeChoix = 0;
+    if(d_numeroUeChoix < 0)
+        d_numeroUeChoix = 0;
 }
