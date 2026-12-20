@@ -12,7 +12,7 @@ class Ecue {
 
         std::string  intitule()   const;
         Heures       heures()     const;
-        double       cofficient() const;
+        double       coefficient() const;
 
     private:
         std::string d_intitule;

@@ -10,3 +10,7 @@ std::string Ecue::intitule() const {
 Heures Ecue::heures() const {
     return d_heures;
 }
+
+double Ecue::coefficient() const{
+    return d_coefficient;
+}

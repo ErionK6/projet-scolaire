@@ -1,6 +1,6 @@
 #include "bcc.h"
 
-Bcc::Bcc(const std::string &intitule, int coefficient = 0) : d_intitule(intitule), d_coefficient(coefficient) 
+Bcc::Bcc(const std::string &intitule, int coefficient) : d_intitule(intitule), d_coefficient(coefficient) 
 {}
 
 std::string Bcc::intitule() const 
