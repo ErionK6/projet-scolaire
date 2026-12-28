@@ -40,7 +40,25 @@ bool Bcc::retireUe(const std::string& code)
     }
     return false;
 }
+double Bcc::moyenne() const
+{
+    double somme = 0.0;
+    for (const auto& ue : d_ue)
+    {
+        somme += ue->coefficient() * ue->moyenne();
 
+    }
+    return somme;   
+}
+
+bool Bcc::valide() const
+{
+    if (moyenne() >= 10.0)
+    {
+        return true;
+    }
+    return false;
+}
 
 void Bcc::sauver(std::ostream& ost) const
 {

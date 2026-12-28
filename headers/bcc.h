@@ -15,7 +15,8 @@ class Bcc {
         int nombreUE() const;
         const Ue& ue(int i) const;
         bool retireUe(const std::string& code);
-
+        double moyenne() const;
+        bool valide() const;
         void sauver(std::ostream& ost) const;
         static Bcc lire(std::istream& ist);
 
