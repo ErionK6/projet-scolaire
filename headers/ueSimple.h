@@ -1,6 +1,7 @@
 #ifndef UESIMPLE_H
 #define UESIMPLE_H
 
+#include <memory>
 #include <string>
 #include "ue.h"
 
@@ -14,6 +15,9 @@ class UeSimple : public Ue {
              const Heures& heures);
 
     Heures heures() const override;
+
+    void sauver(std::ostream& ost) const override;
+    static std::unique_ptr<Ue> lireDonnees(std::istream& ist);
 
 
     private:

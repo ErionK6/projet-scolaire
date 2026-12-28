@@ -1,6 +1,7 @@
 #ifndef BCC_H
 #define BCC_H
 
+#include <iostream>
 #include <vector>
 #include <string>
 #include <memory>
@@ -14,6 +15,9 @@ class Bcc {
         int nombreUE() const;
         const Ue& ue(int i) const;
         bool retireUe(const std::string& code);
+
+        void sauver(std::ostream& ost) const;
+        static Bcc lire(std::istream& ist);
 
     private:
         std::vector<std::unique_ptr<Ue>> d_ue;

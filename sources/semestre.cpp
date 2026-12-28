@@ -131,3 +131,41 @@ int Semestre::totalECTS()const
     }
     return ECTS;
 }
+
+
+void Semestre::sauver(std::ostream& ost) const
+{
+    ost << "SEMESTRE " << d_numeroSemestre << ' ' << d_bccs.size() << '\n';
+    for (const auto& bcc : d_bccs)
+    {
+        bcc.sauver(ost);
+    }
+}
+
+Semestre Semestre::lire(std::istream& ist)
+{
+    std::string motCle;
+    int numero = 0;
+    int nombre = 0;
+
+    ist >> motCle >> numero >> nombre;
+
+    if (!ist || motCle != "SEMESTRE" || nombre < 0)
+    {
+        std::cout << "Fichier incorrect : ligne SEMESTRE attendue" << std::endl;
+        return Semestre(0);
+    }
+
+    Semestre semestre(numero);
+    for (int i = 0; i < nombre; i++)
+    {
+        Bcc bcc = Bcc::lire(ist);
+        if (!ist)
+        {
+            std::cout << "Fichier incorrect : BCC " << i + 1 << " du semestre " << numero << " illisible" << std::endl;
+            return semestre;
+        }
+        semestre.ajouteBcc(std::move(bcc));
+    }
+    return semestre;
+}

@@ -40,3 +40,48 @@ bool Bcc::retireUe(const std::string& code)
     }
     return false;
 }
+
+
+void Bcc::sauver(std::ostream& ost) const
+{
+    ost << "BCC " << d_coefficient << ' ' << d_ue.size() << '\n';
+    ost << d_intitule << '\n';
+    for (const auto& ue : d_ue)
+    {
+        ue->sauver(ost);
+    }
+}
+
+Bcc Bcc::lire(std::istream& ist)
+{
+    std::string motCle;
+    int coefficient = 0;
+    int nombre = 0;
+
+    ist >> motCle >> coefficient >> nombre;
+
+    if (!ist || motCle != "BCC" || nombre < 0)
+    {
+        std::cout << "Fichier incorrect : ligne BCC attendue" << std::endl;
+        ist.setstate(std::ios::failbit);
+        return Bcc("", 0);
+    }
+
+    std::string intitule;
+    ist >> std::ws;          // saute la fin de la ligne BCC
+    std::getline(ist, intitule);
+
+    Bcc bcc(intitule, coefficient);
+    for (int i = 0; i < nombre; i++)
+    {
+        std::unique_ptr<Ue> ue = Ue::lire(ist);
+        if (!ist || !ue)
+        {
+            std::cout << "Fichier incorrect : UE " << i + 1 << " du BCC " << intitule << " illisible" << std::endl;
+            ist.setstate(std::ios::failbit);
+            return bcc;
+        }
+        bcc.ajouteUe(std::move(ue));
+    }
+    return bcc;
+}

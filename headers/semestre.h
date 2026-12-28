@@ -28,6 +28,9 @@ class Semestre {
     Heures totalHeures() const;
     int totalECTS() const;
 
+    void sauver(std::ostream& ost) const;
+    static Semestre lire(std::istream& ist);
+
 
     private:
     int indiceBcc(const std::string& intitule) const;

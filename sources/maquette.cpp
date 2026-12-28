@@ -79,3 +79,39 @@ bool Maquette::enleverUE(const std::string& code) {
     }
     return false;
 }
+
+void Maquette::sauver(std::ostream& ost) const {
+    ost << "MAQUETTE " << d_semestre.size() << '\n';
+    ost << d_nomFormation << '\n';
+    for (const auto& semestre : d_semestre) {
+        semestre.sauver(ost);
+    }
+}
+
+Maquette Maquette::lire(std::istream& ist) {
+    std::string motCle;
+    int nombre = 0;
+
+    ist >> motCle >> nombre;
+
+    if (!ist || motCle != "MAQUETTE" || nombre < 0) {
+        std::cout << "Fichier incorrect : ligne MAQUETTE attendue" << std::endl;
+        return Maquette("", 0);
+    }
+
+    std::string nom;
+    ist >> std::ws;          // saute la fin de la ligne MAQUETTE
+    std::getline(ist, nom);
+
+    Maquette maquette(nom, 0);
+    maquette.d_semestre.clear();   // on remplace les semestres crees par le constructeur
+    for (int i = 0; i < nombre; i++) {
+        Semestre semestre = Semestre::lire(ist);
+        if (!ist) {
+            std::cout << "Fichier incorrect : semestre " << i + 1 << " illisible" << std::endl;
+            return maquette;
+        }
+        maquette.d_semestre.push_back(std::move(semestre));
+    }
+    return maquette;
+}

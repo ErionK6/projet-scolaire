@@ -23,6 +23,9 @@ public:
     void ajouterUE(int numeroSemestre, const std::string& intituleBcc, std::unique_ptr<Ue> ue);
     bool enleverUE(const std::string& code);
 
+    void sauver(std::ostream& ost) const;
+    static Maquette lire(std::istream& ist);
+
 private:
     int indice(int numero) const;
     std::string d_nomFormation;

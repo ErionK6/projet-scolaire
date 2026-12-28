@@ -20,6 +20,9 @@ public:
 
     const std::vector<std::unique_ptr<Ue>>& ues() const;
 
+    void sauver(std::ostream& ost) const override;
+    static std::unique_ptr<Ue> lireDonnees(std::istream& ist);
+
 private:
     std::vector<std::unique_ptr<Ue>> d_ues;
     int d_numeroUeChoix;
